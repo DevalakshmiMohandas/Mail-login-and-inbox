@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login • Advanced Settings</title>
+  <style>
+    :root{
+      /* --- Professional Blue / White / Gray palette --- */
+      --bg: #f3f6fb;            /* page background */
+      --accent: #1e3a8a;        /* primary button / links (navy) */
+      --accent-600:#1e40af;
+      --card:#ffffff;           /* card background */
+      --input-bg:#f8fafc;       /* input bg */
+      --input-border:#e2e8f0;   /* input border */
+      --text:#0f172a;           /* headings */
+      --muted:#64748b;          /* helper text */
+      --shadow:0 20px 40px rgba(2,6,23,.08);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100svh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 500px at 20% 10%, #e9efff 0%, transparent 60%),
+                  radial-gradient(900px 400px at 100% 100%, #e8ecff 0%, transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    .wrap{
+      display:grid;
+      place-items:center;
+      padding:32px;
+    }
+    .card{
+      width:min(720px, 92vw);
+      background:var(--card);
+      border:1px solid var(--input-border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:36px clamp(24px, 4vw, 48px);
+    }
+    h1{
+      margin:0 0 20px 0; font-size:clamp(28px, 3.5vw, 40px); line-height:1.1;
+    }
+    .sub{color:var(--muted); margin-top:-8px; margin-bottom:24px;}
+
+    .grid-2{ display:grid; gap:14px; grid-template-columns: 1fr; }
+    @media (min-width:640px){ .grid-2{ grid-template-columns: 2fr 1fr; } }
+
+    label{ display:block; font-size:14px; color:#334155; margin-bottom:6px; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"]{
+      width:100%;
+      background:var(--input-bg);
+      border:1px solid var(--input-border);
+      border-radius:999px;
+      padding:14px 16px;
+      outline:none;
+      transition:border-color .15s ease, box-shadow .15s ease;
+      font-size:16px;
+    }
+    input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(30,58,138,.12); }
+
+    .row{ margin-bottom:16px; }
+    .actions{ display:flex; gap:12px; align-items:center; justify-content:flex-end; margin-top:18px; }
+
+    .link{ color:var(--accent-600); text-decoration:none; font-weight:600; font-size:14px; }
+    .link:hover{ text-decoration:underline; }
+
+    .btn{ border:0; border-radius:999px; padding:14px 22px; font-weight:700; cursor:pointer; }
+    .btn.primary{ background:linear-gradient(180deg, var(--accent), var(--accent-600)); color:#fff; }
+    .btn.ghost{ background:#f1f5f9; color:#0f172a; }
+
+    /* Advanced (collapsible) */
+    details{
+      border-top:1px solid var(--input-border);
+      margin-top:6px; padding-top:16px;
+    }
+    details > summary{
+      list-style:none; cursor:pointer; user-select:none;
+      display:flex; align-items:center; gap:8px; font-weight:700; color:#1f2937;
+    }
+    details > summary::-webkit-details-marker{ display:none; }
+    .chev{ inline-size:10px; block-size:10px; border-right:2px solid #475569; border-bottom:2px solid #475569; transform:rotate(-45deg); transition:.2s ease transform; margin-left:4px; }
+    details[open] .chev{ transform:rotate(45deg); }
+
+    .tls{ display:flex; align-items:center; gap:10px; font-size:14px; color:#334155; }
+    .help{ font-size:12px; color:var(--muted); margin-top:4px; }
+
+    .status{ font-size:14px; margin-top:4px; min-height:20px; }
+    .status.error{ color:#b91c1c; }
+    .status.ok{ color:#166534; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <form class="card" id="loginForm" autocomplete="on" action="#" method="post">
+      <h1>Login</h1>
+      <p class="sub">Sign in to your account. You can expand <strong>Advanced settings</strong> if you need to configure the POP3 server.</p>
+
+      <!-- Account Login -->
+      <div class="row">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="email address" required />
+      </div>
+      <div class="row">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Password" required />
+        <div class="help"><a class="link" href="#">Forgot your password?</a></div>
+      </div>
+
+      <!-- Advanced Settings (Collapsible) -->
+      <details>
+        <summary>
+          <span class="chev"></span>
+          Advanced settings
+        </summary>
+        <div class="row" style="margin-top:14px;">
+          <label for="pop3">POP3 Server</label>
+          <input id="pop3" name="pop3_server" type="text" placeholder="pop.example.com" />
+          <div class="help">If your provider gave you a hostname, enter it here.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="row">
+            <label for="pop3_user">POP3 Username</label>
+            <input id="pop3_user" name="pop3_username" type="text" placeholder="user@example.com" />
+          </div>
+          <div class="row">
+            <label for="port">Port</label>
+            <input id="port" name="pop3_port" type="number" inputmode="numeric" min="1" max="65535" placeholder="995" />
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="pop3_pass">POP3 Password</label>
+          <input id="pop3_pass" name="pop3_password" type="password" placeholder="••••••••" />
+        </div>
+
+        <div class="row tls">
+          <input id="tls" name="use_tls" type="checkbox" checked />
+          <label for="tls" style="margin:0;">Use TLS (recommended)</label>
+        </div>
+
+        <div class="actions">
+          <button class="btn ghost" type="button" id="connectBtn">Test connection</button>
+        </div>
+        <div id="connectStatus" class="status" aria-live="polite"></div>
+      </details>
+
+      <div class="actions">
+        <button class="btn primary" type="submit">Log in</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Beginner-friendly JS: basic validation + demo feedback
+    const connectBtn = document.getElementById('connectBtn');
+    const statusEl = document.getElementById('connectStatus');
+
+    function setStatus(msg, ok){
+      statusEl.textContent = msg || '';
+      statusEl.className = 'status ' + (ok ? 'ok' : 'error');
+    }
+
+    connectBtn?.addEventListener('click', () => {
+      const server = document.getElementById('pop3').value.trim();
+      const portStr = document.getElementById('port').value.trim() || '995';
+      const port = Number(portStr);
+      const tls = document.getElementById('tls').checked;
+
+      if(!server){ return setStatus('Please enter a POP3 server (e.g., pop.example.com).', false); }
+      if(!Number.isInteger(port) || port < 1 || port > 65535){
+        return setStatus('Port must be a number between 1 and 65535.', false);
+      }
+      setStatus(`Ready to connect to ${server}:${port} ${tls ? '(TLS enabled)' : ''}.`, true);
+    });
+
+    // Optional: prevent actual form submission during demo
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      // Remove the next line in real app
+      e.preventDefault();
+      alert('Form submitted. Replace this alert with your real submit handler.');
+    });
+  </script>
+</body>
+</html>
